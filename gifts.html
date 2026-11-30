@@ -1,9 +1,179 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Digital Gifts 💝</title><style>
-*{box-sizing:border-box}body{margin:0;padding:20px;background:linear-gradient(135deg,#fff0f5,#ffe0ec);font-family:Georgia,serif;color:#75445b}header{text-align:center;padding:30px 8px}h1{color:#d94d83;font-size:36px}.back{color:#c74379;text-decoration:none;font-weight:bold}.grid{max-width:700px;margin:25px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}.card{background:#fff;border:1px solid #f5c6d8;border-radius:22px;padding:24px 14px;text-align:center;text-decoration:none;color:#75445b;box-shadow:0 8px 24px #b95c8020;transition:.2s}.card:active{transform:scale(.96)}.emoji{font-size:43px}.card h2{font-size:18px;color:#d94d83}.card p{font-size:13px;line-height:1.6}.open{display:inline-block;background:#df5d91;color:#fff;padding:9px 15px;border-radius:20px;font:13px Arial}footer{text-align:center;margin:35px 0;color:#a8798d;font-size:13px}</style></head><body>
-<header><h1>Little Gifts For You 💝</h1><p>Choose a little surprise to explore.</p></header><a class="back" href="index.html">← Back to Home</a>
-<div class="grid">
-<a class="card" href="letter.html"><div class="emoji">💌</div><h2>Love Letter</h2><p>A little note from the heart.</p><span class="open">Open Gift ♡</span></a>
-<a class="card" href="memories.html"><div class="emoji">📸</div><h2>Memories</h2><p>Favourite moments in one place.</p><span class="open">Open Gift ♡</span></a>
-<a class="card" href="world.html"><div class="emoji">🌅</div><h2>Our World</h2><p>A calm little place to visit.</p><span class="open">Open Gift ♡</span></a>
-<a class="card" href="surprise.html"><div class="emoji">🎁</div><h2>Surprise</h2><p>Tap to reveal a sweet message.</p><span class="open">Open Gift ♡</span></a>
-</div><footer>Made with care ♡</footer></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Mumu 💗</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;text-align:center;color:white;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(140deg,#19051f,#570b50,#24104b);
+}
+header{padding:65px 15px 35px}
+h1{font-size:48px;color:#ff91cb}
+h2{color:#ff9bd2}
+p{line-height:1.7}
+section{
+ margin:20px auto;padding:25px;
+ width:90%;max-width:600px;
+ background:#ffffff12;border:1px solid #ffffff25;
+ border-radius:22px;
+}
+button{
+ background:linear-gradient(90deg,#ff65b7,#a66bff);
+ color:white;border:0;border-radius:30px;
+ padding:13px 22px;margin:8px;
+ font-size:15px;cursor:pointer;
+}
+input{padding:10px;border-radius:10px;border:0;max-width:90%}
+.hidden{display:none}
+.heart{
+ position:fixed;bottom:-30px;
+ animation:float 8s linear infinite;
+ pointer-events:none;
+}
+@keyframes float{
+ to{transform:translateY(-110vh);opacity:0}
+}
+img{max-width:100%;border-radius:15px}
+footer{padding:30px;color:#ffc5e6}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Hey Mumu 💗</h1>
+<p>Welcome to your little world of love ✨</p>
+</header>
+
+<section>
+<h2>💌 Love Letter</h2>
+<p>A little letter, written specially for you.</p>
+<button onclick="toggle('letter')">Open My Letter</button>
+<div id="letter" class="hidden">
+<p>Dear Mumu 💗</p>
+<p>You make my ordinary days special.
+Your smile and your little stories mean so much to me.
+I hope we keep creating beautiful memories together.</p>
+<p>With lots of love ❤️</p>
+</div>
+</section>
+
+<section>
+<h2>📸 Our Memories</h2>
+<p>Add your favourite pictures here.</p>
+<input type="file" accept="image/*" multiple onchange="showPhotos(event)">
+<div id="gallery"></div>
+</section>
+
+<section>
+<h2>🎁 A Little Surprise</h2>
+<button onclick="toggle('surprise')">Open Surprise 💗</button>
+<div id="surprise" class="hidden">
+<h2>You are special, Mumu! 💕</h2>
+<p>Never forget how much you are appreciated.</p>
+</div>
+</section>
+
+<section>
+<h2>🎵 Music Player</h2>
+<input type="file" accept="audio/*" onchange="playMusic(event)">
+<audio id="music" controls style="width:100%;margin-top:15px"></audio>
+</section>
+
+<section>
+<h2>❤️ Our Special Date</h2>
+<p>Select your relationship start date:</p>
+<input type="date" id="startDate">
+<button onclick="countDays()">Calculate Days</button>
+<h2 id="days"></h2>
+</section>
+
+<section>
+<h2>🌙 Theme Mode</h2>
+<button onclick="changeTheme()">Change Theme</button>
+</section>
+
+<section>
+<h2>🔐 Secret Message</h2>
+<input id="password" placeholder="Enter secret code">
+<button onclick="unlock()">Unlock 💌</button>
+<p id="secret" class="hidden">
+You found my little secret! Mumu, you are amazing. 💗
+</p>
+</section>
+
+<section>
+<h2>💕 Floating Hearts</h2>
+<p>Little hearts, just for you!</p>
+<button onclick="hearts()">Send Hearts 💗</button>
+</section>
+
+<footer>
+Made with love, just for Mumu 💗
+</footer>
+
+<script>
+function toggle(id){
+ document.getElementById(id).classList.toggle('hidden');
+}
+
+function showPhotos(event){
+ const gallery=document.getElementById('gallery');
+ [...event.target.files].forEach(file=>{
+ const img=document.createElement('img');
+ img.src=URL.createObjectURL(file);
+ img.style.margin='8px';
+ gallery.appendChild(img);
+ });
+}
+
+function playMusic(event){
+ const audio=document.getElementById('music');
+ audio.src=URL.createObjectURL(event.target.files[0]);
+ audio.play();
+}
+
+function countDays(){
+ const date=document.getElementById('startDate').value;
+ if(!date)return alert('Please select a date');
+ const start=new Date(date+'T00:00:00');
+ const today=new Date();
+ const days=Math.floor((today-start)/86400000);
+ document.getElementById('days').textContent=
+ days>=0?days+' beautiful days together 💗':'Please choose a past date';
+}
+
+let dark=true;
+function changeTheme(){
+ dark=!dark;
+ document.body.style.background=dark?
+ 'linear-gradient(140deg,#19051f,#570b50,#24104b)':
+ 'linear-gradient(140deg,#ffb6d9,#d9b8ff,#fff0f8)';
+ document.body.style.color=dark?'white':'#45113c';
+}
+
+function unlock(){
+ const code=document.getElementById('password').value;
+ if(code==='mumu123'){
+ document.getElementById('secret').classList.remove('hidden');
+ }else alert('Wrong secret code 💗');
+}
+
+function hearts(){
+ for(let i=0;i<15;i++){
+ const h=document.createElement('div');
+ h.className='heart';
+ h.textContent='💗';
+ h.style.left=Math.random()*100+'%';
+ h.style.fontSize=(20+Math.random()*20)+'px';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),8000);
+ }
+}
+</script>
+</body>
+</html>
