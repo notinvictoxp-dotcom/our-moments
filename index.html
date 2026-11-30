@@ -1,23 +1,214 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Our Moments ❤️</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LoveCraft ❤️ Create Your Love Story</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--pink:#df5d91;--deep:#8c3c61;--soft:#fff0f6;--ink:#70445a}
-*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;color:var(--ink);background:linear-gradient(145deg,#fff4f8,#ffe1ed 55%,#fff8fb);min-height:100vh}
-nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:18px 12px}nav a,.btn{color:white;text-decoration:none;background:linear-gradient(120deg,#ee91b5,#d64f86);padding:10px 15px;border-radius:24px;font:600 13px Arial}
-.hero{min-height:65vh;display:grid;place-items:center;text-align:center;padding:35px 20px}.panel{max-width:720px;background:#ffffffb8;border:1px solid #f7c6d9;border-radius:28px;padding:40px 24px;box-shadow:0 18px 55px #b65a8020}
-.heart{font-size:58px;animation:pulse 1.5s infinite}h1{font-size:clamp(36px,8vw,58px);color:var(--pink);margin:14px 0}p{line-height:1.7}.sub{font-size:17px}.grid{max-width:850px;margin:0 auto 45px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
-.tile{display:block;text-align:center;text-decoration:none;color:var(--deep);background:#fff;border:1px solid #f5c6d8;border-radius:20px;padding:23px 12px;box-shadow:0 8px 22px #b65a8017;transition:.2s}.tile:active{transform:scale(.97)}.tile b{display:block;font-size:17px;margin:10px 0}.emoji{font-size:35px}footer{text-align:center;padding:25px;font-size:13px;color:#a8798d}
-@keyframes pulse{50%{transform:scale(1.12)}} 
-</style></head><body>
-<nav><a href="index.html">Home</a><a href="memories.html">Memories</a><a href="gifts.html">Gifts</a><a href="letter.html">Letter</a><a href="surprise.html">Surprise</a><a href="world.html">Our World</a></nav>
-<main class="hero"><section class="panel"><div class="heart">💗</div><h1>Our Moments</h1><p class="sub">A little corner of the internet for the memories, smiles and moments that matter.</p><a class="btn" href="#explore">Explore our world ↓</a></section></main>
-<section id="explore" class="grid">
-<a class="tile" href="memories.html"><span class="emoji">📸</span><b>Photo Memories</b><small>Keep favourite moments close</small></a>
-<a class="tile" href="gifts.html"><span class="emoji">🎁</span><b>Digital Gifts</b><small>Little surprises to open</small></a>
-<a class="tile" href="letter.html"><span class="emoji">💌</span><b>Love Letter</b><small>A note from the heart</small></a>
-<a class="tile" href="surprise.html"><span class="emoji">✨</span><b>Surprise</b><small>Something sweet awaits</small></a>
-<a class="tile" href="world.html"><span class="emoji">🌅</span><b>Our World</b><small>A peaceful little escape</small></a>
-</section><footer>Made with care ♡</footer></body></html>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#190b27,#4b164b,#9d2767);color:white;min-height:100vh;padding:20px}
+main{max-width:650px;margin:auto}
+.card{background:#ffffff15;border:1px solid #ffffff30;padding:22px;border-radius:20px;margin:18px 0;backdrop-filter:blur(12px)}
+h1{text-align:center;color:#ffb6df}
+h2{color:#ffc6e7}
+input,textarea,button{width:100%;padding:13px;margin:8px 0;border:0;border-radius:10px;font-size:15px}
+input,textarea{background:#fff;color:#222}
+textarea{min-height:110px}
+button{background:#ff5eaa;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#e83b91}
+.small{font-size:13px;color:#f5cce5}
+#preview{white-space:pre-wrap;line-height:1.7}
+img{max-width:100%;border-radius:12px;margin-top:10px}
+a{color:#ffc5e7;overflow-wrap:anywhere}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>LoveCraft ❤️</h1>
+<p style="text-align:center">Create your own beautiful love story website.</p>
+
+<section class="card" id="auth">
+<h2>Welcome to LoveCraft</h2>
+<input id="email" type="email" placeholder="Your email address">
+<input id="password" type="password" placeholder="Password">
+<button onclick="signup()">Create Account</button>
+<button onclick="login()">Login</button>
+<p class="small" id="authMsg">Create an account to build and save your website.</p>
+</section>
+
+<section class="card hidden" id="builder">
+<h2>💗 Create Your Website</h2>
+<label>Your website title</label>
+<input id="title" placeholder="Our Love Story">
+<label>Your name</label>
+<input id="yourName" placeholder="Your name">
+<label>Your partner's name</label>
+<input id="partnerName" placeholder="Partner's name">
+<label>Special date</label>
+<input id="specialDate" type="date">
+<label>Your love message</label>
+<textarea id="message" placeholder="Write your beautiful message here..."></textarea>
+<label>Choose your photos</label>
+<input id="photos" type="file" accept="image/*" multiple>
+<label>Choose a website link name (English letters/numbers)</label>
+<input id="slug" placeholder="our-love-story">
+<button onclick="saveWebsite()">Save & Publish ❤️</button>
+<p class="small" id="status"></p>
+</section>
+
+<section class="card hidden" id="published">
+<h2>🎉 Your Website is Ready!</h2>
+<p id="shareLink"></p>
+<button onclick="copyLink()">Copy Website Link</button>
+</section>
+
+<section class="card hidden" id="publicPage">
+<h2 id="publicTitle"></h2>
+<p id="publicNames"></p>
+<p id="publicDate"></p>
+<div id="preview"></div>
+<div id="publicPhotos"></div>
+</section>
+
+<p class="small" style="text-align:center">Made with ❤️ LoveCraft</p>
+</main>
+
+<script>
+const SUPABASE_URL = "YOUR_SUPABASE_URL";
+const SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY";
+
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentLink = "";
+
+function show(id){
+ document.getElementById(id).classList.remove("hidden");
+}
+
+async function signup(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const msg=document.getElementById("authMsg");
+ if(!email||password.length<6){msg.textContent="Enter email and password (at least 6 characters).";return;}
+ const {error}=await db.auth.signUp({email,password});
+ msg.textContent=error?error.message:"Account created! Check your email if confirmation is required, then log in.";
+}
+
+async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const msg=document.getElementById("authMsg");
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error){msg.textContent=error.message;return;}
+ show("builder");
+ document.getElementById("auth").classList.add("hidden");
+ msg.textContent="Logged in!";
+}
+
+async function saveWebsite(){
+ const status=document.getElementById("status");
+ status.textContent="Saving your website...";
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){status.textContent="Please log in first.";return;}
+
+ const title=document.getElementById("title").value.trim()||"Our Love Story";
+ const yourName=document.getElementById("yourName").value.trim();
+ const partnerName=document.getElementById("partnerName").value.trim();
+ const date=document.getElementById("specialDate").value;
+ const message=document.getElementById("message").value;
+ const slug=document.getElementById("slug").value.trim().toLowerCase();
+
+ if(!/^[a-z0-9-]{3,40}$/.test(slug)){
+  status.textContent="Link name must be 3-40 characters: use English letters, numbers or hyphens.";
+  return;
+ }
+
+ const files=document.getElementById("photos").files;
+ const photoUrls=[];
+
+ for(let i=0;i<files.length;i++){
+  const file=files[i];
+  if(!file.type.startsWith("image/"))continue;
+  const safeName=Date.now()+"-"+i+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const path=user.id+"/"+slug+"/"+safeName;
+  const {error}=await db.storage.from("website-media").upload(path,file);
+  if(error){status.textContent="Photo upload error: "+error.message;return;}
+  const {data}=db.storage.from("website-media").getPublicUrl(path);
+  photoUrls.push(data.publicUrl);
+ }
+
+ const content={yourName,partnerName,date,message,photoUrls};
+ const {data:existing,error:findError}=await db.from("websites")
+  .select("id").eq("slug",slug).maybeSingle();
+
+ if(findError){status.textContent=findError.message;return;}
+
+ let result;
+ if(existing){
+  result=await db.from("websites").update({
+   title,content,published:true
+  }).eq("slug",slug);
+ }else{
+  result=await db.from("websites").insert({
+   owner_id:user.id,title,slug,content,published:true
+  });
+ }
+
+ if(result.error){status.textContent=result.error.message;return;}
+
+ currentLink=location.origin+location.pathname+"?site="+encodeURIComponent(slug);
+ document.getElementById("shareLink").innerHTML=
+  '<a href="'+currentLink+'" target="_blank">'+currentLink+'</a>';
+ show("published");
+ status.textContent="Your website has been published!";
+}
+
+async function copyLink(){
+ if(!currentLink)return;
+ try{
+  await navigator.clipboard.writeText(currentLink);
+  alert("Website link copied!");
+ }catch(e){
+  prompt("Copy your website link:",currentLink);
+ }
+}
+
+async function loadPublicPage(slug){
+ const {data,error}=await db.from("websites")
+  .select("title,content").eq("slug",slug).eq("published",true).maybeSingle();
+
+ if(error||!data){
+  document.body.insertAdjacentHTML("beforeend","<p style='text-align:center'>Website not found.</p>");
+  return;
+ }
+
+ document.getElementById("auth").classList.add("hidden");
+ document.getElementById("publicTitle").textContent=data.title;
+ document.getElementById("publicNames").textContent=
+  (data.content.yourName||"")+" ❤️ "+(data.content.partnerName||"");
+ document.getElementById("publicDate").textContent=data.content.date||"";
+ document.getElementById("preview").textContent=data.content.message||"";
+ const gallery=document.getElementById("publicPhotos");
+ (data.content.photoUrls||[]).forEach(url=>{
+  const img=document.createElement("img");
+  img.src=url;
+  gallery.appendChild(img);
+ });
+ show("publicPage");
+}
+
+const site=new URLSearchParams(location.search).get("site");
+if(site)loadPublicPage(site);
+else{
+ db.auth.getSession().then(({data})=>{
+  if(data.session){
+   show("builder");
+   document.getElementById("auth").classList.add("hidden");
+  }
+ });
+}
+</script>
+</body>
+</html>
