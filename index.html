@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Moments ♡</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #fff4f7;
+  color: #513442;
+  text-align: center;
+}
+
+header {
+  padding: 22px;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background: linear-gradient(145deg,#ffe0eb,#fff5f7,#f9d9e8);
+}
+
+.heart {
+  font-size: 65px;
+  animation: beat 1.2s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+h1 {
+  font-size: 43px;
+  margin: 20px 0;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 340px;
+}
+
+button {
+  margin-top: 30px;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 30px;
+  background: #d85c91;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+footer {
+  padding: 25px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>Our Moments ♡</header>
+
+<section class="hero">
+  <div class="heart">♡</div>
+
+  <h1>Every Moment<br>Has a Story</h1>
+
+  <p>
+    Some memories are too beautiful
+    to be forgotten. Create something
+    special for someone you love.
+  </p>
+
+  <button onclick="startGift()">
+    Explore Our World ♡
+  </button>
+</section>
+
+<footer>
+  Made with love ♡
+</footer>
+
+<script>
+function startGift() {
+  window.location.href = "gifts.html";
+}
+</script>
+
+</body>
+</html>
